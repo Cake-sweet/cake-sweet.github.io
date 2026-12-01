@@ -9,18 +9,18 @@ const hasContact = site.sections.some((s) => s.id === 'contact');
 
 <section id="top" class="flex min-h-[92vh] flex-col justify-center pt-24 pb-16">
   <div class="reveal flex flex-col gap-8">
-    <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
       {
         profile.avatar ? (
           <img
             src={profile.avatar}
             alt={`Foto di ${profile.firstName}`}
-            width="64"
-            height="64"
-            class="size-16 rounded-full border border-line object-cover"
+            width="144"
+            height="144"
+            class="size-28 rounded-full border-2 border-line object-cover object-[center_25%] shadow-lg shadow-black/20 sm:size-36"
           />
         ) : (
-          <div class="grid size-16 place-items-center rounded-full border border-line bg-surface font-mono text-lg text-accent">
+          <div class="grid size-28 place-items-center rounded-full border-2 border-line bg-surface font-mono text-3xl text-accent sm:size-36 sm:text-4xl">
             {initials}
           </div>
         )
