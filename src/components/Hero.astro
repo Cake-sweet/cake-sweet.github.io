@@ -2,7 +2,10 @@
 import { profile, socials } from '../data/profile';
 import { site } from '../config';
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import { getAsset } from '../lib/assets';
 
+const avatar = getAsset(profile.avatar);
 const initials = `${profile.firstName[0] ?? ''}${profile.lastName[0] ?? ''}`;
 const hasContact = site.sections.some((s) => s.id === 'contact');
 ---
@@ -11,12 +14,15 @@ const hasContact = site.sections.some((s) => s.id === 'contact');
   <div class="reveal flex flex-col gap-8">
     <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
       {
-        profile.avatar ? (
-          <img
-            src={profile.avatar}
+        avatar ? (
+          <Image
+            src={avatar}
             alt={`Foto di ${profile.firstName}`}
-            width="144"
-            height="144"
+            width={288}
+            widths={[144, 288]}
+            sizes="(min-width: 640px) 144px, 112px"
+            loading="eager"
+            fetchpriority="high"
             class="size-28 rounded-full border-2 border-line object-cover object-[center_25%] shadow-lg shadow-black/20 sm:size-36"
           />
         ) : (

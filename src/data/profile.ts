@@ -19,10 +19,12 @@ export const profile = {
   /** Badge di stato nella hero (lascia stringa vuota per nasconderlo) */
   status: 'Aperto a stage e collaborazioni',
   /**
-   * Foto profilo: metti il file in /public (es. public/avatar.jpg)
-   * e scrivi qui '/avatar.jpg'. Se vuoto, vengono mostrate le iniziali.
+   * Foto profilo: metti il file in src/assets/ (es. src/assets/avatar.jpg)
+   * e scrivi qui solo il nome del file. Viene ottimizzata automaticamente
+   * e usata anche nell'immagine di anteprima social.
+   * Se vuoto, vengono mostrate le iniziali.
    */
-  avatar: '/avatar.jpg',
+  avatar: 'avatar.jpg',
   /** CV scaricabile: metti il PDF in /public (es. public/cv.pdf). Vuoto = nessun bottone. */
   cv: '',
 

@@ -28,7 +28,9 @@ Non serve toccare i componenti per aggiornare il sito:
 | Colori (tema scuro e chiaro) e font | `src/styles/theme.css` |
 
 - **Icone**: qualsiasi nome da [lucide.dev/icons](https://lucide.dev/icons) in kebab-case, più `github` e `linkedin`.
-- **Foto e CV**: metti i file in `public/` (es. `public/avatar.jpg`, `public/cv.pdf`) e indicane il percorso in `profile.ts`.
+- **Foto**: mettila in `src/assets/` e scrivi il nome del file nel campo `avatar` di `profile.ts`. Viene convertita in WebP e ridimensionata automaticamente.
+- **CV**: metti il PDF in `public/` (es. `public/cv.pdf`) e scrivi `'/cv.pdf'` nel campo `cv` di `profile.ts`.
+- **Anteprima social** (`/og.png`): generata a ogni build da `profile.ts` e dai colori di `theme.css`, non va modificata a mano.
 
 ## Struttura
 

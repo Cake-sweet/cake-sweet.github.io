@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config';
+---
+
+<Layout title={`Pagina non trovata — ${site.title}`} noindex>
+  <section class="flex min-h-[80vh] flex-col items-start justify-center gap-6 pt-24 pb-16">
+    <p class="font-mono text-sm text-accent">Errore 404</p>
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">Pagina non trovata</h1>
+
+    <div class="w-full max-w-lg rounded-xl border border-line bg-surface p-5 font-mono text-sm">
+      <p class="text-muted"><span class="text-accent">$</span> cd <span id="missing-path">/pagina</span></p>
+      <p class="mt-1 text-subtle">bash: cd: nessun file o directory con questo nome</p>
+    </div>
+
+    <p class="max-w-md text-pretty text-muted">
+      Il link potrebbe essere sbagliato o la pagina potrebbe essere stata spostata.
+    </p>
+
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+    >
+      <Icon name="arrow-left" size={16} />
+      Torna alla home
+    </a>
+  </section>
+</Layout>
+
+<script>
+  // Il sito è statico: il percorso richiesto si legge dal browser
+  const el = document.getElementById('missing-path');
+  if (el) el.textContent = decodeURIComponent(location.pathname);
+</script>
