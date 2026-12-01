@@ -3,8 +3,12 @@
  *  CONFIGURAZIONE DEL SITO
  * ============================================================
  *  Impostazioni generali: SEO, tema predefinito, sezioni mostrate
- *  e loro ordine. I contenuti veri e propri sono in src/data/.
+ *  e loro ordine. I contenuti veri e propri sono in src/data/,
+ *  le lingue disponibili in src/i18n/index.ts.
+ *
+ *  I testi tradotti si scrivono così: { it: '…', en: '…' }
  */
+import type { Localized } from './i18n';
 
 export type SectionId = 'about' | 'education' | 'skills' | 'projects' | 'interests' | 'contact';
 
@@ -14,9 +18,10 @@ export const site = {
   /** Titolo nella scheda del browser */
   title: 'Lorenzo Di Giandomenico Portfolio',
   /** Descrizione per motori di ricerca e anteprime social */
-  description: 'Portfolio personale: formazione in Informatica, progetti, passioni e contatti.',
-  /** Lingua della pagina */
-  lang: 'it',
+  description: {
+    it: 'Portfolio personale: formazione in Informatica, progetti, passioni e contatti.',
+    en: 'Personal portfolio: Computer Science background, projects, interests and contacts.',
+  } as Localized,
   /** Tema iniziale per chi visita il sito la prima volta: 'dark' | 'light' */
   defaultTheme: 'dark' as 'dark' | 'light',
   /** Mostra il pulsante per cambiare tema chiaro/scuro */
@@ -28,11 +33,11 @@ export const site = {
    * `label` è il testo nel menu di navigazione.
    */
   sections: [
-    { id: 'about', label: 'Chi sono' },
-    { id: 'education', label: 'Formazione' },
-    { id: 'skills', label: 'Competenze' },
-    { id: 'projects', label: 'Progetti' },
-    { id: 'interests', label: 'Passioni' },
-    { id: 'contact', label: 'Contatti' },
-  ] satisfies { id: SectionId; label: string }[],
+    { id: 'about', label: { it: 'Chi sono', en: 'About' } },
+    { id: 'education', label: { it: 'Formazione', en: 'Education' } },
+    { id: 'skills', label: { it: 'Competenze', en: 'Skills' } },
+    { id: 'projects', label: { it: 'Progetti', en: 'Projects' } },
+    { id: 'interests', label: { it: 'Passioni', en: 'Interests' } },
+    { id: 'contact', label: { it: 'Contatti', en: 'Contact' } },
+  ] satisfies { id: SectionId; label: Localized }[],
 };

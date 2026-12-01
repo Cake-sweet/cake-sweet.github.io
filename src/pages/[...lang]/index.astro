@@ -1,0 +1,45 @@
+---
+/**
+ * Home page, generata una volta per lingua:
+ * "/" per la lingua predefinita, "/en/" per l'inglese, ecc.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import About from '../../components/sections/About.astro';
+import Education from '../../components/sections/Education.astro';
+import Skills from '../../components/sections/Skills.astro';
+import Projects from '../../components/sections/Projects.astro';
+import Interests from '../../components/sections/Interests.astro';
+import Contact from '../../components/sections/Contact.astro';
+import { site, type SectionId } from '../../config';
+import { getLang, langPaths, t } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = getLang(Astro.url);
+
+// Collega ogni id di sezione (vedi src/config.ts) al suo componente
+const components: Record<SectionId, any> = {
+  about: About,
+  education: Education,
+  skills: Skills,
+  projects: Projects,
+  interests: Interests,
+  contact: Contact,
+};
+---
+
+<Layout>
+  <Hero />
+  {
+    site.sections.map((s, i) => {
+      const Content = components[s.id];
+      return (
+        <Section id={s.id} index={i + 1} title={t(s.label, lang)}>
+          <Content />
+        </Section>
+      );
+    })
+  }
+</Layout>

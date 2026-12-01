@@ -1,5 +1,6 @@
 /**
- * Immagine di anteprima social (1200×630), generata durante la build.
+ * Immagine di anteprima social (1200×630), generata durante la build
+ * (una per lingua).
  * Usa nome, ruolo, tagline e foto da src/data/profile.ts e i colori
  * del tema scuro da src/styles/theme.css: non va aggiornata a mano.
  */
@@ -8,8 +9,12 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import { profile } from '../data/profile';
-import { site } from '../config';
+import { profile } from '../../data/profile';
+import { site } from '../../config';
+import { getLang, langPaths, t } from '../../i18n';
+
+// Un'immagine per lingua: /og.png, /en/og.png, …
+export const getStaticPaths = langPaths;
 
 const root = process.cwd();
 const font = (pkg: string, file: string) =>
@@ -53,7 +58,8 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
   props: { style, children: children.filter((c) => c !== null) },
 });
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ url }) => {
+  const lang = getLang(url);
   const [c, avatar, inter400, inter600, inter700, mono500] = await Promise.all([
     darkTheme(),
     avatarDataUrl(),
@@ -123,8 +129,8 @@ export const GET: APIRoute = async () => {
         'div',
         { display: 'flex', flexDirection: 'column', width: 700, gap: 18 },
         h('div', { fontSize: 68, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }, `${profile.firstName} ${profile.lastName}`),
-        h('div', { fontSize: 34, fontWeight: 600, color: c.accent }, profile.role),
-        h('div', { fontSize: 26, color: c.muted, lineHeight: 1.4 }, profile.tagline),
+        h('div', { fontSize: 34, fontWeight: 600, color: c.accent }, t(profile.role, lang)),
+        h('div', { fontSize: 26, color: c.muted, lineHeight: 1.4 }, t(profile.tagline, lang)),
       ),
       picture,
     ),
@@ -142,7 +148,7 @@ export const GET: APIRoute = async () => {
         color: c.subtle,
       },
       h('span', {}, host),
-      h('span', { color: c.muted }, profile.location),
+      h('span', { color: c.muted }, t(profile.location, lang)),
     ),
   );
 

@@ -30,7 +30,15 @@ Non serve toccare i componenti per aggiornare il sito:
 - **Icone**: qualsiasi nome da [lucide.dev/icons](https://lucide.dev/icons) in kebab-case, più `github` e `linkedin`.
 - **Foto**: mettila in `src/assets/` e scrivi il nome del file nel campo `avatar` di `profile.ts`. Viene convertita in WebP e ridimensionata automaticamente.
 - **CV**: metti il PDF in `public/` (es. `public/cv.pdf`) e scrivi `'/cv.pdf'` nel campo `cv` di `profile.ts`.
-- **Anteprima social** (`/og.png`): generata a ogni build da `profile.ts` e dai colori di `theme.css`, non va modificata a mano.
+- **Anteprima social** (`/og.png`, `/en/og.png`): generata a ogni build da `profile.ts` e dai colori di `theme.css`, non va modificata a mano.
+
+## Lingue
+
+Il sito è in italiano su `/` e in inglese su `/en/`, con un selettore nella barra in alto.
+
+- **Testi tradotti**: nei file di `src/data/` e in `src/config.ts` si scrivono come `{ it: '…', en: '…' }`. Una stringa semplice vale per tutte le lingue (utile per nomi e tecnologie); se una traduzione manca si usa l'italiano.
+- **Testi dell'interfaccia** (bottoni, etichette, pagina 404): `src/i18n/ui.ts`.
+- **Aggiungere una lingua**: aggiungila in `src/i18n/index.ts` e in `src/i18n/ui.ts`. Pagina, anteprima social e sitemap vengono generate in automatico.
 
 ## Struttura
 
@@ -43,7 +51,13 @@ src/
 ├── layouts/Layout.astro # <head>, header, footer
 ├── components/          # Hero, Header, Footer, Icon, Section
 │   └── sections/        # una sezione per file
-└── pages/index.astro    # compone la pagina
+├── i18n/                # lingue e testi dell'interfaccia
+├── assets/              # immagini ottimizzate (foto profilo)
+├── lib/                 # funzioni di supporto
+└── pages/
+    ├── [...lang]/       # home e anteprima social, una per lingua
+    ├── 404.astro        # pagina di errore (multilingua)
+    └── robots.txt.ts    # robots.txt (la sitemap è automatica)
 ```
 
 ## Deploy

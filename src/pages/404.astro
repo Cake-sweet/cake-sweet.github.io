@@ -1,35 +1,64 @@
 ---
+/**
+ * Pagina 404. GitHub Pages ne usa una sola per tutto il sito,
+ * quindi contiene i testi in tutte le lingue: uno script mostra
+ * quella giusta in base all'URL richiesto (es. /en/… → inglese).
+ */
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config';
+import { defaultLang, langs, localizePath } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const tr = useTranslations(defaultLang);
 ---
 
-<Layout title={`Pagina non trovata — ${site.title}`} noindex>
-  <section class="flex min-h-[80vh] flex-col items-start justify-center gap-6 pt-24 pb-16">
-    <p class="font-mono text-sm text-accent">Errore 404</p>
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">Pagina non trovata</h1>
+<Layout title={`${tr('404.title')} — ${site.title}`} noindex>
+  {
+    langs.map((l) => {
+      const tl = useTranslations(l);
+      return (
+        <section
+          data-lang={l}
+          hidden={l !== defaultLang}
+          class="flex min-h-[80vh] flex-col items-start justify-center gap-6 pt-24 pb-16"
+        >
+          <p class="font-mono text-sm text-accent">{tl('404.label')}</p>
+          <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">{tl('404.title')}</h1>
 
-    <div class="w-full max-w-lg rounded-xl border border-line bg-surface p-5 font-mono text-sm">
-      <p class="text-muted"><span class="text-accent">$</span> cd <span id="missing-path">/pagina</span></p>
-      <p class="mt-1 text-subtle">bash: cd: nessun file o directory con questo nome</p>
-    </div>
+          <div class="w-full max-w-lg rounded-xl border border-line bg-surface p-5 font-mono text-sm">
+            <p class="text-muted">
+              <span class="text-accent">$</span> cd <span data-missing-path>/…</span>
+            </p>
+            <p class="mt-1 text-subtle">bash: cd: {tl('404.shell')}</p>
+          </div>
 
-    <p class="max-w-md text-pretty text-muted">
-      Il link potrebbe essere sbagliato o la pagina potrebbe essere stata spostata.
-    </p>
+          <p class="max-w-md text-pretty text-muted">{tl('404.text')}</p>
 
-    <a
-      href="/"
-      class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
-    >
-      <Icon name="arrow-left" size={16} />
-      Torna alla home
-    </a>
-  </section>
+          <a
+            href={localizePath('/', l)}
+            class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+          >
+            <Icon name="arrow-left" size={16} />
+            {tl('404.home')}
+          </a>
+        </section>
+      );
+    })
+  }
 </Layout>
 
 <script>
-  // Il sito è statico: il percorso richiesto si legge dal browser
-  const el = document.getElementById('missing-path');
-  if (el) el.textContent = decodeURIComponent(location.pathname);
+  // Il sito è statico: lingua e percorso richiesto si leggono dal browser
+  const path = decodeURIComponent(location.pathname);
+  document.querySelectorAll('[data-missing-path]').forEach((el) => (el.textContent = path));
+
+  const first = location.pathname.split('/')[1];
+  const match = document.querySelector<HTMLElement>(`section[data-lang="${CSS.escape(first)}"]`);
+  if (match) {
+    document.querySelectorAll<HTMLElement>('section[data-lang]').forEach((s) => (s.hidden = s !== match));
+    document.documentElement.lang = first;
+    const title = match.querySelector('h1')?.textContent;
+    if (title) document.title = `${title} — ${document.title.split(' — ').pop()}`;
+  }
 </script>

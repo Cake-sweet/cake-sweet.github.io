@@ -1,6 +1,9 @@
 ---
 import { skills } from '../../data/skills';
 import Icon from '../Icon.astro';
+import { getLang, t } from '../../i18n';
+
+const lang = getLang(Astro.url);
 ---
 
 <div class="grid gap-4 sm:grid-cols-2">
@@ -11,7 +14,7 @@ import Icon from '../Icon.astro';
           <span class="grid size-8 place-items-center rounded-lg bg-accent-soft text-accent">
             <Icon name={group.icon} size={17} />
           </span>
-          {group.title}
+          {t(group.title, lang)}
         </h3>
         <ul class="mt-5 flex flex-wrap gap-2">
           {group.items.map((item) => (

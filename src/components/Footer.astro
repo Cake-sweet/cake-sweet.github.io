@@ -1,6 +1,9 @@
 ---
 import { profile } from '../data/profile';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
+const tr = useTranslations(getLang(Astro.url));
 const year = new Date().getFullYear();
 ---
 
@@ -10,7 +13,7 @@ const year = new Date().getFullYear();
   >
     <p>© {year} {profile.firstName} {profile.lastName}</p>
     <p class="font-mono text-xs">
-      Realizzato con <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Astro</a>{' '}&amp;{' '}<a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Tailwind</a>
+      {tr('footer.madeWith')}{' '}<a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Astro</a>{' '}&amp;{' '}<a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Tailwind</a>
     </p>
   </div>
 </footer>

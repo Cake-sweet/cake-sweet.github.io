@@ -1,7 +1,14 @@
 ---
 import { site } from '../config';
 import { profile } from '../data/profile';
+import { getLang, languages, langs, localizePath, t } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
+
+const lang = getLang(Astro.url);
+const tr = useTranslations(lang);
+const home = localizePath('/', lang);
+const otherLangs = langs.filter((l) => l !== lang);
 ---
 
 <header
@@ -9,7 +16,7 @@ import Icon from './Icon.astro';
   class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300"
 >
   <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-    <a href="/#top" class="font-mono text-sm font-medium text-fg transition-colors hover:text-accent">
+    <a href={`${home}#top`} class="font-mono text-sm font-medium text-fg transition-colors hover:text-accent">
       <span class="text-accent">~/</span>{profile.firstName.toLowerCase()}
     </a>
 
@@ -19,10 +26,10 @@ import Icon from './Icon.astro';
           site.sections.map((s) => (
             <li>
               <a
-                href={`/#${s.id}`}
+                href={`${home}#${s.id}`}
                 class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
               >
-                {s.label}
+                {t(s.label, lang)}
               </a>
             </li>
           ))
@@ -30,12 +37,28 @@ import Icon from './Icon.astro';
       </ul>
 
       {
+        otherLangs.map((l) => (
+          <a
+            href={localizePath('/', l)}
+            hreflang={l}
+            lang={l}
+            data-lang-switch
+            title={languages[l].label}
+            aria-label={`${tr('nav.language')}: ${languages[l].label}`}
+            class="grid h-9 min-w-9 place-items-center rounded-md px-2 font-mono text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+          >
+            {languages[l].short}
+          </a>
+        ))
+      }
+
+      {
         site.showThemeToggle && (
           <button
             id="theme-toggle"
             type="button"
             class="grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg"
-            aria-label="Cambia tema chiaro/scuro"
+            aria-label={tr('nav.toggleTheme')}
           >
             <Icon name="sun" size={18} class="theme-icon-dark" />
             <Icon name="moon" size={18} class="theme-icon-light" />
@@ -47,7 +70,7 @@ import Icon from './Icon.astro';
         id="menu-toggle"
         type="button"
         class="grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg md:hidden"
-        aria-label="Apri il menu"
+        aria-label={tr('nav.openMenu')}
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
@@ -61,8 +84,8 @@ import Icon from './Icon.astro';
       {
         site.sections.map((s) => (
           <li>
-            <a href={`/#${s.id}`} class="block py-3 text-muted transition-colors hover:text-fg">
-              {s.label}
+            <a href={`${home}#${s.id}`} class="block py-3 text-muted transition-colors hover:text-fg">
+              {t(s.label, lang)}
             </a>
           </li>
         ))
@@ -96,6 +119,13 @@ import Icon from './Icon.astro';
     try {
       localStorage.setItem('theme', next);
     } catch {}
+  });
+
+  // Cambiando lingua resta nella stessa sezione (es. /#projects → /en/#projects)
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (location.hash) a.hash = location.hash;
+    });
   });
 
   const menuBtn = document.getElementById('menu-toggle');

@@ -1,6 +1,9 @@
 ---
 import { education } from '../../data/education';
 import Icon from '../Icon.astro';
+import { getLang, t } from '../../i18n';
+
+const lang = getLang(Astro.url);
 ---
 
 <ol class="relative ml-2 border-l border-line">
@@ -11,17 +14,17 @@ import Icon from '../Icon.astro';
           <span class="size-[7px] rounded-full bg-accent" />
         </span>
 
-        <p class="font-mono text-xs text-accent">{item.period}</p>
-        <h3 class="mt-2 text-lg font-medium text-fg">{item.title}</h3>
+        <p class="font-mono text-xs text-accent">{t(item.period, lang)}</p>
+        <h3 class="mt-2 text-lg font-medium text-fg">{t(item.title, lang)}</h3>
         <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <span class="inline-flex items-center gap-1.5">
             <Icon name="graduation-cap" size={15} />
-            {item.institution}
+            {t(item.institution, lang)}
           </span>
           {item.location && (
             <span class="inline-flex items-center gap-1.5 text-subtle">
               <Icon name="map-pin" size={14} />
-              {item.location}
+              {t(item.location, lang)}
             </span>
           )}
           {item.grade && (
@@ -30,10 +33,10 @@ import Icon from '../Icon.astro';
             </span>
           )}
         </p>
-        {item.description && <p class="mt-3 max-w-2xl text-pretty text-muted">{item.description}</p>}
+        {item.description && <p class="mt-3 max-w-2xl text-pretty text-muted">{t(item.description, lang)}</p>}
         {item.highlights && (
           <ul class="mt-4 flex flex-wrap gap-2">
-            {item.highlights.map((h) => (
+            {t(item.highlights, lang).map((h) => (
               <li class="rounded-md border border-line px-2.5 py-1 text-xs text-muted">{h}</li>
             ))}
           </ul>

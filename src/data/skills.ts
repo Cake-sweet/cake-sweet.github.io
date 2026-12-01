@@ -1,17 +1,19 @@
 /**
  * COMPETENZE — raggruppate per categoria.
  * Aggiungi, togli o rinomina liberamente categorie e voci.
+ * Testi tradotti: { it: '…', en: '…' } (una stringa semplice vale per tutte le lingue).
  */
+import type { Localized } from '../i18n';
 
 export interface SkillGroup {
-  title: string;
+  title: Localized;
   icon: string; // nome icona Lucide, es. "code", "database", "wrench"
   items: string[];
 }
 
 export const skills: SkillGroup[] = [
   {
-    title: 'Linguaggi',
+    title: { it: 'Linguaggi', en: 'Languages' },
     icon: 'code',
     items: ['Java', 'Python', 'C', 'HTML & CSS', 'SQL', 'Bash'],
   },
@@ -21,12 +23,12 @@ export const skills: SkillGroup[] = [
     items: ['Astro', 'React', 'Node.js', 'Tailwind CSS', 'SOAP & REST API'],
   },
   {
-    title: 'Dati & Sistemi',
+    title: { it: 'Dati & Sistemi', en: 'Data & Systems' },
     icon: 'database',
     items: ['MySQL', 'SQLite', 'Linux', 'Docker'],
   },
   {
-    title: 'Strumenti',
+    title: { it: 'Strumenti', en: 'Tools' },
     icon: 'wrench',
     items: ['Git', 'GitHub', 'VS Code', 'LLMs'],
   },
