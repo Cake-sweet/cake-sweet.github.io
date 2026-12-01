@@ -24,7 +24,7 @@ export const projects: Project[] = [
   },
   {
     title: 'SoccorsoWeb',
-    description: 'Web-App per inviare richieste di soccorso in caso di emergenza senza necessità di registrazione. La piattaforma è pensata per supportare realtà locali nella convalida e nella gestione di tali richieste, trasformandole in missioni completamente tracciabili..',
+    description: 'Web-App per inviare richieste di soccorso in caso di emergenza senza necessità di registrazione. La piattaforma è pensata per supportare realtà locali nella convalida e nella gestione di tali richieste, trasformandole in missioni completamente tracciabili.',
     tags: ['Java', 'Jakarta EE', 'Apache FreeMarker', 'MySQL'],
     repo: 'https://github.com/UniPrograms/SoccorsoWeb',
   },
