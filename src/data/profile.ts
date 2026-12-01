@@ -36,14 +36,14 @@ export const profile = {
   /** Piccoli dati in evidenza accanto al "Chi sono" (opzionale, può essere vuoto) */
   highlights: [
     { label: 'Anni di studio Universitari', value: '5' },
-    { label: 'Progetti', value: '10+' },
-    { label: 'Linguaggi di Programmazione', value: '6' },
+    { label: 'Progetti', value: '6+' },
+    { label: 'Linguaggi di Programmazione', value: '7+' },
   ],
 };
 
 /** Testo introduttivo della sezione Contatti */
 export const contactIntro =
-  'Che si tratti di un’opportunità, una collaborazione o solo due chiacchiere, scrivimi pure: rispondo volentieri.';
+  'Che si tratti di un’opportunità, una collaborazione o solo due chiacchiere, scrivimi pure: rispondo volentieri appena possibile.';
 
 /** Contatti e social. L'ordine qui è l'ordine sul sito. */
 export const socials = [

@@ -21,9 +21,9 @@ export const interests: Interest[] = [
     description: 'Ascolto di tutto, e ogni tanto provo a suonare qualcosa.',
   },
   {
-    title: 'Montagna',
-    icon: 'mountain',
-    description: 'Il modo migliore per staccare dallo schermo è un sentiero in quota.',
+    title: 'Manga',
+    icon: 'book-image',
+    description: 'Amo leggere nel tempo libero fumetti, specialmente Manga giapponesi.',
   },
   {
     title: 'Videogiochi',
