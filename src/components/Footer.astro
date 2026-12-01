@@ -1,0 +1,16 @@
+---
+import { profile } from '../data/profile';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div
+    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-8 text-sm text-subtle sm:flex-row sm:px-6"
+  >
+    <p>© {year} {profile.firstName} {profile.lastName}</p>
+    <p class="font-mono text-xs">
+      Realizzato con <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Astro</a>{' '}&amp;{' '}<a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent">Tailwind</a>
+    </p>
+  </div>
+</footer>

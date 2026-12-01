@@ -1,0 +1,22 @@
+---
+import { profile } from '../../data/profile';
+---
+
+<div class="grid gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+  <div class="reveal flex max-w-2xl flex-col gap-4 leading-relaxed text-muted">
+    {profile.about.map((p) => <p class="text-pretty">{p}</p>)}
+  </div>
+
+  {
+    profile.highlights.length > 0 && (
+      <dl class="reveal grid grid-cols-3 gap-3 self-start md:grid-cols-1 md:w-44">
+        {profile.highlights.map((h) => (
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <dt class="text-xs text-subtle">{h.label}</dt>
+            <dd class="mt-1 font-mono text-2xl font-medium text-fg">{h.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</div>

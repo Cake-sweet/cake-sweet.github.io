@@ -1,0 +1,36 @@
+---
+import { contactIntro, socials } from '../../data/profile';
+import Icon from '../Icon.astro';
+---
+
+<div class="reveal rounded-2xl border border-line bg-surface p-6 sm:p-10">
+  <p class="max-w-xl text-lg leading-relaxed text-pretty text-muted">{contactIntro}</p>
+
+  <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      socials.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target={s.href.startsWith('http') ? '_blank' : undefined}
+            rel="noopener noreferrer"
+            class="group flex items-center gap-3 rounded-xl border border-line bg-bg p-4 transition-colors hover:border-accent/50"
+          >
+            <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
+              <Icon name={s.icon} size={18} />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-medium text-fg">{s.label}</span>
+              <span class="block truncate text-sm text-muted">{s.handle}</span>
+            </span>
+            <Icon
+              name="arrow-up-right"
+              size={17}
+              class="shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -1,0 +1,109 @@
+---
+import { site } from '../config';
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300"
+>
+  <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <a href="#top" class="font-mono text-sm font-medium text-fg transition-colors hover:text-accent">
+      <span class="text-accent">~/</span>{profile.firstName.toLowerCase()}
+    </a>
+
+    <div class="flex items-center gap-1">
+      <ul class="hidden items-center gap-1 md:flex">
+        {
+          site.sections.map((s) => (
+            <li>
+              <a
+                href={`#${s.id}`}
+                class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        site.showThemeToggle && (
+          <button
+            id="theme-toggle"
+            type="button"
+            class="grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+            aria-label="Cambia tema chiaro/scuro"
+          >
+            <Icon name="sun" size={18} class="theme-icon-dark" />
+            <Icon name="moon" size={18} class="theme-icon-light" />
+          </button>
+        )
+      }
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg md:hidden"
+        aria-label="Apri il menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-b border-line bg-bg/95 backdrop-blur md:hidden">
+    <ul class="mx-auto flex max-w-5xl flex-col px-4 py-2">
+      {
+        site.sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`} class="block py-3 text-muted transition-colors hover:text-fg">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  :global([data-theme='dark'] .theme-icon-light),
+  :global([data-theme='light'] .theme-icon-dark) {
+    display: none;
+  }
+  #site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border-color: var(--line);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+
+  const menuBtn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const setMenu = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+  };
+  menuBtn?.addEventListener('click', () => setMenu(menu?.classList.contains('hidden') ?? false));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+</script>
