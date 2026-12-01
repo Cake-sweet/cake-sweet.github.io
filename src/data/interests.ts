@@ -11,22 +11,22 @@ export interface Interest {
 
 export const interests: Interest[] = [
   {
-    title: 'Open source', // TODO
+    title: 'Open source',
     icon: 'git-branch',
-    description: 'Mi piace esplorare progetti open source e contribuire quando posso.',
+    description: 'Mi piace esplorare e conoscere nuovi progetti open source.',
   },
   {
-    title: 'Musica', // TODO
+    title: 'Musica',
     icon: 'music',
     description: 'Ascolto di tutto, e ogni tanto provo a suonare qualcosa.',
   },
   {
-    title: 'Montagna', // TODO
+    title: 'Montagna',
     icon: 'mountain',
     description: 'Il modo migliore per staccare dallo schermo è un sentiero in quota.',
   },
   {
-    title: 'Videogiochi', // TODO
+    title: 'Videogiochi',
     icon: 'gamepad-2',
     description: 'Da giocatore e da curioso di come sono fatti dietro le quinte.',
   },

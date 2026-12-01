@@ -15,7 +15,7 @@ export interface EducationItem {
 
 export const education: EducationItem[] = [
   {
-    title: 'Laurea Magistrale in Informatica', // TODO
+    title: 'Laurea Magistrale in Informatica',
     institution: 'Università degli studi dell\'Aquila',
     period: '2025 — in corso',
     location: 'L\'Aquila',
@@ -23,7 +23,7 @@ export const education: EducationItem[] = [
     highlights: ['Ingegneria del Software', 'Machine Learning', 'Software Quality'],
   },
   {
-    title: 'Laurea Triennale in Informatica', // TODO
+    title: 'Laurea Triennale in Informatica',
     institution: 'Università degli studi dell\'Aquila',
     period: '2022 — 2025',
     location: 'L\'Aquila',
@@ -32,7 +32,7 @@ export const education: EducationItem[] = [
     highlights: ['Algoritmi e strutture dati', 'Sistemi operativi', 'Basi di dati', 'Reti'],
   },
   {
-    title: 'Diploma di Maturità Tecnica - Ragioneria Programmatori', // TODO
+    title: 'Diploma di Maturità Tecnica Ragioneria Programmatori',
     institution: 'Istituto Tecnico Pascal-Comi-Forti',
     period: '2017 — 2022',
     location: 'Teramo',

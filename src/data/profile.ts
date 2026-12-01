@@ -9,20 +9,20 @@
 
 export const profile = {
   firstName: 'Lorenzo',
-  lastName: 'Di Giandomenico', // TODO
+  lastName: 'Di Giandomenico',
   /** Ruolo mostrato sotto al nome */
-  role: 'Studente Magistrale di Informatica', // TODO
+  role: 'Studente Magistrale di Informatica',
   /** Frase breve d'impatto nella hero */
   tagline:
-    'Mi appassiona costruire software chiaro, veloce e ben progettato, dal backend alle interfacce.', // TODO
-  location: 'Italia', // TODO
+    'Mi appassiona costruire software chiaro, veloce e ben progettato, dal backend alle interfacce.',
+  location: 'Teramo, Italia',
   /** Badge di stato nella hero (lascia stringa vuota per nasconderlo) */
-  status: 'Aperto a stage e collaborazioni', // TODO
+  status: 'Aperto a stage e collaborazioni',
   /**
    * Foto profilo: metti il file in /public (es. public/avatar.jpg)
    * e scrivi qui '/avatar.jpg'. Se vuoto, vengono mostrate le iniziali.
    */
-  avatar: '',
+  avatar: '/avatar.jpg',
   /** CV scaricabile: metti il PDF in /public (es. public/cv.pdf). Vuoto = nessun bottone. */
   cv: '',
 
@@ -30,14 +30,14 @@ export const profile = {
   about: [
     'Ciao! Sono Lorenzo, studente magistrale di Informatica con la passione per lo sviluppo software e per tutto ciò che sta dietro a un sistema ben fatto.', // TODO
     'Durante gli studi ho approfondito algoritmi, sistemi operativi, reti e basi di dati, e nel tempo libero sperimento con nuovi linguaggi e strumenti.', // TODO
-    'Mi piace imparare costruendo: ogni progetto è un’occasione per capire qualcosa di nuovo.', // TODO
+    'Mi piace imparare costruendo: ogni progetto è un’occasione per capire qualcosa di nuovo.',
   ],
 
   /** Piccoli dati in evidenza accanto al "Chi sono" (opzionale, può essere vuoto) */
   highlights: [
-    { label: 'Anni di studio', value: '5' }, // TODO
-    { label: 'Progetti', value: '10+' }, // TODO
-    { label: 'Linguaggi', value: '6' }, // TODO
+    { label: 'Anni di studio Universitari', value: '5' },
+    { label: 'Progetti', value: '10+' },
+    { label: 'Linguaggi di Programmazione', value: '6' },
   ],
 };
 
@@ -49,8 +49,8 @@ export const contactIntro =
 export const socials = [
   {
     label: 'Email',
-    handle: 'lorenzodigiand@gmail.com', // TODO
-    href: 'mailto:lorenzodigiand@gmail.com', // TODO
+    handle: 'lorenzodigiand@gmail.com',
+    href: 'mailto:lorenzodigiand@gmail.com',
     icon: 'mail',
   },
   {
@@ -61,8 +61,8 @@ export const socials = [
   },
   {
     label: 'LinkedIn',
-    handle: 'Lorenzo Di Giandomenico', // TODO
-    href: 'https://www.linkedin.com/in/lorenzo-di-giandomenico-ba193a389', // TODO
+    handle: 'Lorenzo Di Giandomenico',
+    href: 'https://www.linkedin.com/in/lorenzo-di-giandomenico-ba193a389',
     icon: 'linkedin',
   },
 ];
