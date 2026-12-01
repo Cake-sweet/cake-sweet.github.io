@@ -13,7 +13,7 @@ export const skills: SkillGroup[] = [
   {
     title: 'Linguaggi',
     icon: 'code',
-    items: ['Python', 'Java', 'C', 'TypeScript', 'SQL', 'Bash'], // TODO
+    items: ['Python', 'Java', 'C', 'C++', 'SQL', 'Bash'], // TODO
   },
   {
     title: 'Web & Framework',

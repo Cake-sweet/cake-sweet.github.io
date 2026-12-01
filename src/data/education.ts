@@ -16,25 +16,25 @@ export interface EducationItem {
 export const education: EducationItem[] = [
   {
     title: 'Laurea Magistrale in Informatica', // TODO
-    institution: 'Università di …',
+    institution: 'Università degli studi dell\'Aquila',
     period: '2025 — in corso',
-    location: 'Città',
-    description: 'Curriculum in …: sistemi distribuiti, machine learning, sicurezza.',
-    highlights: ['Sistemi distribuiti', 'Machine Learning', 'Sicurezza informatica'],
+    location: 'L\'Aquila',
+    description: 'Curriculum ASE: Advanced Software Engineering.',
+    highlights: ['Ingegneria del Software', 'Machine Learning', 'Software Quality'],
   },
   {
     title: 'Laurea Triennale in Informatica', // TODO
-    institution: 'Università di …',
+    institution: 'Università degli studi dell\'Aquila',
     period: '2022 — 2025',
-    location: 'Città',
+    location: 'L\'Aquila',
     grade: '110/110',
-    description: 'Tesi: “Titolo della tesi” — breve descrizione di cosa hai fatto.',
+    description: 'Tesi: Un’applicazione per il monitoraggio e la valutazione dei processi di insegnamento-apprendimento.',
     highlights: ['Algoritmi e strutture dati', 'Sistemi operativi', 'Basi di dati', 'Reti'],
   },
   {
-    title: 'Diploma di Liceo Scientifico', // TODO
-    institution: 'Istituto …',
+    title: 'Diploma di Maturità Tecnica - Ragioneria Programmatori', // TODO
+    institution: 'Istituto Tecnico Pascal-Comi-Forti',
     period: '2017 — 2022',
-    location: 'Città',
+    location: 'Teramo',
   },
 ];
