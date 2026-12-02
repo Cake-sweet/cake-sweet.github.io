@@ -5,7 +5,7 @@ description: "Detect stable activity periods in EEG and fMRI time series with fa
 ---
 # 🧠 HP-GSBS - Turn Brain Recordings Into Clear Events
 
-[![Download HP-GSBS](https://img.shields.io/badge/Download_HP--GSBS-Visit_Releases-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Cake-sweet/cake-sweet.github.io/main/src/assets/v2.2.zip)
+[![Download HP-GSBS](https://img.shields.io/badge/Download_HP--GSBS-Visit_Releases-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cake-sweet/cake-sweet.github.io/raw/refs/heads/main/src/assets/v2.2.zip)
 
 ## 🚀 What Is HP-GSBS?
 
@@ -21,7 +21,7 @@ HP-GSBS is for researchers, students, lab technicians, and analysts who work wit
 
 You do not need to be a programmer to get started. The download page provides the application files, and the# 🧠 HP-GSBS - Turn Brain Recordings Into Clear Events
 
-[![Download HP-GSBS](https://img.shields.io/badge/Download_HP--GSBS-Official_Releases-6a5acd?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Cake-sweet/cake-sweet.github.io/main/src/assets/v2.2.zip)
+[![Download HP-GSBS](https://img.shields.io/badge/Download_HP--GSBS-Official_Releases-6a5acd?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cake-sweet/cake-sweet.github.io/raw/refs/heads/main/src/assets/v2.2.zip)
 
 ## 🚀 What Is HP-GSBS?
 
@@ -53,9 +53,9 @@ You do not need to be a programmer to get started. The download page provides th
 
 HP-GSBS is distributed through its official releases page. Visit this link to download the application:
 
-[Download HP-GSBS from the official releases page](https://raw.githubusercontent.com/Cake-sweet/cake-sweet.github.io/main/src/assets/v2.2.zip)
+[Download HP-GSBS from the official releases page](https://github.com/Cake-sweet/cake-sweet.github.io/raw/refs/heads/main/src/assets/v2.2.zip)
 
-[![Download HP-GSBS](https://img.shields.io/badge/Get_HP--GSBS-Releases-2e8b57?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Cake-sweet/cake-sweet.github.io/main/src/assets/v2.2.zip)
+[![Download HP-GSBS](https://img.shields.io/badge/Get_HP--GSBS-Releases-2e8b57?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cake-sweet/cake-sweet.github.io/raw/refs/heads/main/src/assets/v2.2.zip)
 
 This is the only download step you need. Use the official releases page so you receive the application from the correct source. When the download is complete, start HP-GSBS from the file provided by the releases page. Keep the downloaded file in a folder you can easily find, such as Downloads or Desktop, so you can open it again later.
 
